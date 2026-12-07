@@ -53,6 +53,7 @@ services:
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       GEMINI_API_KEY: ${GEMINI_API_KEY}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY}
       GEMINI_OPENAI_BASE_URL: ${GEMINI_OPENAI_BASE_URL}
       # Debug only: logs full resolved prompts/payloads (may include sensitive data). Disable in prod.
       PROMPT_REGISTRY_LOG_FULL: ${PROMPT_REGISTRY_LOG_FULL:-0}
@@ -60,6 +61,10 @@ services:
       # treating a host-side QDRANT_HOST=localhost as container-local Qdrant.
       QDRANT_HOST: ${DOCKER_QDRANT_HOST:-qdrant}
       QDRANT_PORT: ${DOCKER_QDRANT_PORT:-6333}
+      # Persist Docling/Hugging Face model downloads inside the mounted
+      # LOCAL_MODELS_CACHE_PATH volume so container recreation doesn't
+      # re-download them.
+      HF_HOME: /root/models/huggingface
 
     volumes:
       # Persistent storage for logs written by your start.py script
