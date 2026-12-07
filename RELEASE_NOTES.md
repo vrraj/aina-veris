@@ -1,3 +1,24 @@
+# Aina-Veris — Model Management & Visibility update
+
+A short update centered on the Manage Models page and hosted-provider
+selection.
+
+- **Hosted-provider visibility** — `/models.html` now shows
+  credential-safe cards for NVIDIA NIM, OpenAI, and Gemini: which
+  workloads each provider backs (query preparation, ranking, summaries,
+  answer generation, embeddings) and whether credentials are configured,
+  without exposing model IDs or keys.
+- **Provider inferred from model keys** — `provider:model` key prefixes
+  (`gemini:`, `nvidia:`, `nim:`…) now select the Ask stage provider for
+  rewrite, summary, rerank, and inference when no explicit override is
+  set.
+- **Richer local-model registry** — Docling component models (layout,
+  TableFormer, optional OCR/captioning) are listed with accelerator
+  notes, and each registry row shows a description, cache TTL status,
+  and Reload / Eject actions.
+
+---
+
 # Aina-Veris — v2.0.0 "Docling Ingestion & Citation Provenance"
 
 A feature release centered on a second PDF ingestion pipeline for technical
