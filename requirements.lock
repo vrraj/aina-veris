@@ -16,20 +16,16 @@ accelerate==1.15.0
 aiofiles==23.2.1
     # via -r requirements.txt
 aiohttp==3.9.1
-    # via
-    #   -r requirements.txt
-    #   fsspec
+    # via -r requirements.txt
 aiologic==0.17.1
     # via culsans
 aiosignal==1.4.0
     # via aiohttp
-annotated-doc==0.0.5
+annotated-doc==0.0.6
     # via typer
 annotated-types==0.8.0
     # via pydantic
-antlr4-python3-runtime==4.9.3
-    # via omegaconf
-anyio==4.15.1
+anyio==4.16.0
     # via
     #   google-genai
     #   httpx
@@ -46,8 +42,6 @@ attrs==26.1.0
     #   aiohttp
     #   jsonschema
     #   referencing
-babel==2.18.0
-    # via courlan
 beautifulsoup4==4.15.0
     # via
     #   -r requirements.txt
@@ -56,7 +50,7 @@ bleach==6.1.0
     # via -r requirements.txt
 brotli==1.1.0
     # via -r requirements.txt
-certifi==2026.7.22
+certifi==2026.11.20
     # via
     #   docling-slim
     #   httpcore
@@ -65,17 +59,17 @@ certifi==2026.7.22
     #   trafilatura
 cffi==2.1.1
     # via cryptography
-charset-normalizer==3.5.1
+charset-normalizer==3.5.3
     # via
     #   htmldate
     #   requests
     #   trafilatura
-click==8.5.0
+click==8.5.1
     # via
     #   huggingface-hub
     #   python-oxmsg
     #   uvicorn
-cloudpickle==3.1.2
+cloudpickle==3.1.3
     # via joblib
 coloredlogs==15.0.1
     # via onnxruntime
@@ -83,17 +77,17 @@ colorlog==6.12.0
     # via rapidocr
 concurrent-log-handler==0.9.24
     # via -r requirements.txt
-courlan==1.4.0
+courlan==1.5.0
     # via trafilatura
-cryptography==50.0.1
+cryptography==51.0.1
     # via
     #   google-auth
     #   pyjwt
 culsans==0.11.0
     # via a2a-sdk
-datasets==5.1.0
+datasets==5.2.0
     # via flagembedding
-dateparser==1.4.3
+dateparser==1.5.1
     # via htmldate
 defusedxml==0.7.1
     # via
@@ -108,27 +102,27 @@ distro==1.9.0
     #   google-genai
     #   langsmith
     #   openai
-doclang==0.7.3
+doclang==0.11.0
     # via docling-core
 docling==2.125.0
     # via -r requirements.txt
-docling-core==2.99.0
+docling-core==2.110.0
     # via
     #   docling-parse
     #   docling-slim
-docling-ibm-models==4.0.3
+docling-ibm-models==4.0.5
     # via docling-slim
-docling-parse==7.22.0
+docling-parse==7.29.0
     # via docling-slim
 docling-slim==2.125.0
     # via docling
 et-xmlfile==2.0.0
     # via openpyxl
-exceptiongroup==1.3.1
+exceptiongroup==1.3.2
     # via
     #   anyio
     #   pytest
-faker==40.39.0
+faker==40.69.0
     # via polyfactory
 fastapi==0.109.0
     # via -r requirements.txt
@@ -136,7 +130,7 @@ fastembed==0.8.0
     # via
     #   -r requirements.txt
     #   qdrant-client
-filelock==4.0.4
+filelock==4.1.0
     # via
     #   datasets
     #   huggingface-hub
@@ -151,14 +145,14 @@ frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
-fsspec==2026.7.0
+fsspec==2026.9.0
     # via
     #   datasets
     #   huggingface-hub
     #   torch
-google-api-core==2.39.0
+google-api-core==2.46.0
     # via a2a-sdk
-google-auth==2.58.1
+google-auth==2.63.4
     # via
     #   google-api-core
     #   google-genai
@@ -166,11 +160,11 @@ google-genai==1.60.0
     # via
     #   -r requirements.txt
     #   vrraj-llm-adapter
-googleapis-common-protos==1.75.4
+googleapis-common-protos==1.76.0
     # via
     #   a2a-sdk
     #   google-api-core
-grpcio==1.84.0
+grpcio==1.86.0
     # via qdrant-client
 h11==0.16.0
     # via
@@ -179,7 +173,7 @@ h11==0.16.0
     #   uvicorn
 h2==4.4.1
     # via httpx
-hf-xet==1.6.0
+hf-xet==1.8.2
     # via huggingface-hub
 hpack==4.2.0
     # via h2
@@ -189,7 +183,7 @@ htmldate==1.8.1
     #   trafilatura
 httpcore==1.0.9
     # via httpx
-httpcore2==2.13.1
+httpcore2==2.14.0
     # via httpx2
 httpx==0.28.1
     # via
@@ -201,7 +195,7 @@ httpx==0.28.1
     #   openai
     #   qdrant-client
     #   vrraj-llm-adapter
-httpx2==2.13.1
+httpx2==2.14.0
     # via
     #   langsmith
     #   mcp
@@ -216,18 +210,18 @@ huggingface-hub==1.33.0
     #   sentence-transformers
     #   tokenizers
     #   transformers
-humanfriendly==10.0
+humanfriendly==10.1
     # via coloredlogs
 hyperframe==6.1.0
     # via h2
-idna==3.20
+idna==3.21
     # via
     #   anyio
     #   httpx
     #   httpx2
     #   requests
     #   yarl
-iniconfig==2.3.0
+iniconfig==2.3.1
     # via pytest
 ir-datasets==0.6.3
     # via flagembedding
@@ -235,15 +229,15 @@ jinja2==3.1.3
     # via
     #   -r requirements.txt
     #   torch
-jiter==0.17.0
+jiter==0.18.0
     # via openai
 joblib==1.6.0
     # via scikit-learn
-json-rpc==1.15.0
+json-rpc==1.15.3
     # via a2a-sdk
-jsonpatch==1.33
+jsonpatch==1.46
     # via langchain-core
-jsonpointer==3.1.1
+jsonpointer==3.12
     # via jsonpatch
 jsonref==1.1.0
     # via docling-core
@@ -253,13 +247,13 @@ jsonschema==4.26.0
     #   mcp
 jsonschema-specifications==2025.9.1
     # via jsonschema
-justext==3.0.2
+justext==5.1.0
     # via trafilatura
 langchain-core==0.3.86
     # via langchain-text-splitters
 langchain-text-splitters==0.3.8
     # via -r requirements.txt
-langsmith==0.14.1
+langsmith==0.14.17
     # via langchain-core
 latex2mathml==3.81.1
     # via docling-core
@@ -276,12 +270,10 @@ lxml==5.4.0
     #   python-pptx
     #   trafilatura
 lxml-html-clean==0.4.4
-    # via
-    #   -r requirements.txt
-    #   lxml
+    # via -r requirements.txt
 lz4==4.4.5
     # via ir-datasets
-mail-parser==4.6.5
+mail-parser==4.14.0
     # via docling-slim
 markdown==3.6
     # via -r requirements.txt
@@ -290,9 +282,9 @@ markdown-it-py==3.0.0
     #   -r requirements.txt
     #   mdit-py-plugins
     #   rich
-marko==2.2.4
+marko==2.2.6
     # via docling-slim
-markupsafe==3.0.3
+markupsafe==3.0.4
     # via jinja2
 mcp==2.0.0
     # via -r requirements.txt
@@ -302,7 +294,7 @@ mdit-py-plugins==0.4.0
     # via -r requirements.txt
 mdurl==0.1.2
     # via markdown-it-py
-mmh3==5.3.0
+mmh3==5.3.2
     # via fastembed
 mpmath==1.3.0
     # via sympy
@@ -327,7 +319,7 @@ numpy==2.2.6
     #   fastembed
     #   ir-datasets
     #   onnxruntime
-    #   opencv-python
+    #   opencv-python-headless
     #   pandas
     #   peft
     #   pymupdf-layout
@@ -342,7 +334,7 @@ numpy==2.2.6
     #   vrraj-llm-adapter
 olefile==0.47
     # via python-oxmsg
-omegaconf==2.3.1
+omegaconf==2.4.0
     # via rapidocr
 onnxruntime==1.23.2
     # via
@@ -352,15 +344,15 @@ openai==2.8.1
     # via
     #   -r requirements.txt
     #   vrraj-llm-adapter
-opencv-python==5.0.0.93
+opencv-python-headless==5.1.0.95
     # via rapidocr
 openpyxl==3.1.5
     # via docling-slim
-opentelemetry-api==1.45.0
+opentelemetry-api==1.46.1
     # via
     #   google-api-core
     #   mcp
-orjson==3.12.0
+orjson==3.13.0
     # via langsmith
 packaging==25.0
     # via
@@ -378,7 +370,7 @@ pandas==2.3.3
     # via
     #   datasets
     #   docling-core
-peft==0.21.2
+peft==0.21.3
     # via flagembedding
 pillow==12.3.0
     # via
@@ -390,11 +382,11 @@ pillow==12.3.0
     #   python-pptx
     #   rapidocr
     #   torchvision
-pluggy==1.6.0
+pluggy==1.7.0
     # via
     #   docling-slim
     #   pytest
-polyfactory==3.3.0
+polyfactory==3.5.0
     # via docling-slim
 portalocker==3.2.0
     # via
@@ -402,7 +394,7 @@ portalocker==3.2.0
     #   qdrant-client
 propcache==0.5.4
     # via yarl
-proto-plus==1.28.4
+proto-plus==1.29.0
     # via google-api-core
 protobuf==6.33.6
     # via
@@ -422,13 +414,13 @@ py-rust-stemmers==0.1.8
     # via fastembed
 pyarrow==25.0.1
     # via datasets
-pyasn1==0.6.4
+pyasn1==0.6.5
     # via pyasn1-modules
 pyasn1-modules==0.4.2
     # via google-auth
 pyclipper==1.4.0
     # via rapidocr
-pycparser==3.0
+pycparser==3.11
     # via cffi
 pydantic==2.13.4
     # via
@@ -457,7 +449,7 @@ pydantic-settings==2.15.0
     #   vrraj-llm-adapter
 pygments==2.21.0
     # via rich
-pyjwt==2.15.0
+pyjwt==2.15.1
     # via mcp
 pylatexenc==2.11
     # via docling-slim
@@ -469,7 +461,7 @@ pymupdf-layout==1.28.2
     # via pymupdf4llm
 pymupdf4llm==1.28.2
     # via -r requirements.txt
-pypdfium2==5.13.0
+pypdfium2==5.15.2
     # via docling-slim
 pytest==8.2.1
     # via
@@ -477,7 +469,7 @@ pytest==8.2.1
     #   pytest-asyncio
 pytest-asyncio==0.23.5
     # via -r requirements.txt
-python-dateutil==2.9.0.post0
+python-dateutil==3.0.0
     # via
     #   dateparser
     #   htmldate
@@ -498,7 +490,7 @@ python-oxmsg==0.0.2
     # via docling-slim
 python-pptx==1.0.2
     # via docling-slim
-pytz==2026.4
+pytz==2026.6
     # via
     #   dateparser
     #   pandas
@@ -518,13 +510,13 @@ pyyaml==6.0.1
     #   transformers
 qdrant-client==1.19.0
     # via -r requirements.txt
-rapidocr==3.9.2
+rapidocr==3.10.1
     # via docling-slim
 referencing==0.37.0
     # via
     #   jsonschema
     #   jsonschema-specifications
-regex==2026.9.10
+regex==2026.9.29
     # via
     #   dateparser
     #   tiktoken
@@ -567,9 +559,9 @@ scipy==1.15.3
     #   docling-slim
     #   scikit-learn
     #   sentence-transformers
-sentence-transformers==6.1.0
+sentence-transformers==6.3.0
     # via flagembedding
-sentencepiece==0.2.2
+sentencepiece==0.2.3
     # via flagembedding
 shapely==2.1.2
     # via rapidocr
@@ -610,24 +602,22 @@ tenacity==9.1.4
     # via
     #   google-genai
     #   langchain-core
-threadpoolctl==3.7.0
+threadpoolctl==3.8.0
     # via scikit-learn
 tiktoken==0.5.2
     # via -r requirements.txt
 timeseries-sparklines==0.1.2
     # via -r requirements.txt
-tld==0.13.2
-    # via courlan
-tokenizers==0.23.2
+tokenizers==0.23.3
     # via
     #   fastembed
     #   sentence-transformers
     #   transformers
-tomli==2.4.1
+tomli==2.5.0
     # via
     #   huggingface-hub
     #   pytest
-torch==2.14.0+cpu
+torch==2.14.1+cpu
     # via
     #   accelerate
     #   docling-ibm-models
@@ -637,7 +627,7 @@ torch==2.14.0+cpu
     #   safetensors
     #   sentence-transformers
     #   torchvision
-torchvision==0.29.0+cpu
+torchvision==0.29.2+cpu
     # via
     #   docling-ibm-models
     #   docling-slim
@@ -655,13 +645,13 @@ tqdm==4.70.1
     #   transformers
 trafilatura==1.12.2
     # via -r requirements.txt
-transformers==5.17.0
+transformers==5.20.2
     # via
     #   docling-ibm-models
     #   flagembedding
     #   peft
     #   sentence-transformers
-truststore==0.10.4
+truststore==0.10.5
     # via
     #   httpcore2
     #   httpx2
@@ -705,14 +695,16 @@ typing-extensions==4.16.0
     #   torch
     #   typing-inspection
     #   uvicorn
-typing-inspection==0.4.4
+typing-inspection==0.4.5
     # via
     #   mcp
     #   pydantic
     #   pydantic-settings
-tzdata==2026.4
-    # via pandas
-tzlocal==5.4.4
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+tzlocal==5.4.5
     # via dateparser
 urllib3==2.8.0
     # via
@@ -721,7 +713,7 @@ urllib3==2.8.0
     #   qdrant-client
     #   requests
     #   trafilatura
-uuid-utils==0.17.1
+uuid-utils==0.20.0
     # via
     #   langchain-core
     #   langsmith
@@ -729,7 +721,7 @@ uvicorn==0.32.1
     # via
     #   -r requirements.txt
     #   mcp
-vrraj-llm-adapter==1.1.0
+vrraj-llm-adapter==1.2.0
     # via -r requirements.txt
 webencodings==0.6.1
     # via bleach
@@ -738,11 +730,11 @@ websockets==15.0.1
     #   docling-slim
     #   google-genai
     #   langsmith
-wrapt==2.5.0
+wrapt==2.5.2
     # via aiologic
-xlsxwriter==3.2.9
+xlsxwriter==3.3.5
     # via python-pptx
-xxhash==4.0.1
+xxhash==4.1.0
     # via
     #   datasets
     #   langsmith

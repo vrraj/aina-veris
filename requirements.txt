@@ -12,7 +12,7 @@ pydantic==2.13.4
 pydantic-settings==2.15.0
 python-dotenv==1.0.0
 # llm-adapter: support for NVIDIA Nemotron
-vrraj-llm-adapter==1.1.0
+vrraj-llm-adapter==1.2.0
 fastapi==0.109.0
 uvicorn==0.32.1
 #PyPDF2==3.0.1
