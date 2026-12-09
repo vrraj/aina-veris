@@ -45,10 +45,6 @@ def tool_definition() -> Dict[str, Any]:
     return TOOL_SPEC
 
 # ---- Lightweight dataset loader ----
-DEFAULT_AIRPORTS_JSON = os.getenv(
-    "AIRPORTS_JSON_PATH",
-    str(BASE_DIR / "data" / "airports_min.json"),
-)
 DEFAULT_AIRPORTS_CSV = os.getenv(
     "AIRPORTS_CSV_PATH",
     str(BASE_DIR / "data" / "ourairports" / "airports.csv"),
@@ -58,7 +54,7 @@ DEFAULT_PINS_JSON = os.getenv(
     str(BASE_DIR / "data" / "pins.json"),
 )
 
-logger.info(f"Loading airports from {DEFAULT_AIRPORTS_JSON}")
+logger.info(f"Loading airports from {DEFAULT_AIRPORTS_CSV}")
 logger.info(f"Loading pins from {DEFAULT_PINS_JSON}")
 _AIRPORTS: Optional[List[Dict[str, Any]]] = None
 _PINS: Dict[str, Dict[str, float]] = {}
@@ -80,19 +76,7 @@ def _load_airports() -> None:
     if _AIRPORTS is not None:
         return
     _AIRPORTS = []
-    # Prefer JSON
-    if os.path.exists(DEFAULT_AIRPORTS_JSON):
-        try:
-            with open(DEFAULT_AIRPORTS_JSON, "r", encoding="utf-8") as f:
-                rows = json.load(f)
-            for r in rows:
-                if "lat" in r and "lng" in r:
-                    _AIRPORTS.append(r)
-            return
-        except Exception:
-            _AIRPORTS = []
-
-    # Fallback to CSV (OurAirports)
+    # OurAirports CSV dataset
     if os.path.exists(DEFAULT_AIRPORTS_CSV):
         try:
             import csv
@@ -121,7 +105,7 @@ def _load_airports() -> None:
                     })
         except Exception:
             _AIRPORTS = []
-    # If neither file exists, keep empty → executor will return a helpful note.
+    # If the file doesn't exist, keep empty → executor will return a helpful note.
 
 # ---- Haversine + top-N ----
 R_EARTH_KM = 6371.0088
@@ -180,7 +164,7 @@ def execute(args: Dict[str, Any], chat_context: List[Dict[str,str]], *, existing
     _load_airports()
     if _AIRPORTS is None or len(_AIRPORTS) == 0:
         return ("Nearest Airports: dataset not configured.\n"
-                "Add data/airports_min.json or data/ourairports/airports.csv to enable this tool.")
+                "Add data/ourairports/airports.csv to enable this tool.")
 
     place = (args or {}).get("place") or ""
     lat = (args or {}).get("lat")
