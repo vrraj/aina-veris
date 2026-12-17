@@ -50,9 +50,11 @@ env/
 logs/
 
 # Environment / configuration
+# ignore all .env variants, keep the safe example file
 .env
-*.env          # ignore all .env variants
-!.env.example  # keep the safe example file
+*.env
+.env.*
+!.env.example
 
 # Local development settings
 local_settings.py
