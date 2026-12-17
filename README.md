@@ -15,7 +15,7 @@ It is intended as an adaptable foundation for deployment-specific research
 environments, with identity, authorization, operational, and security controls
 provided by each deployment.
 
-[Install Aina-Veris →](#quick-start)
+[Setup and Install Aina-Veris →](#quick-start-install)
 
 ## Aina-Veris Through Claude
 
