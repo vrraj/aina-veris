@@ -542,6 +542,17 @@ The installer starts Qdrant and the application, then seeds the reference data.
 The macOS/Linux installer also creates `.venv` and installs local Python
 dependencies. When it completes, open [http://localhost:8100](http://localhost:8100).
 
+> **Existing Qdrant data:** If a seed collection already exists, the seeder
+> asks before recreating it — answer `n` to keep your data; setup still
+> completes. Runtime data lives in gitignored directories the app creates
+> on demand: `qdrant_storage/` (vector store), `docling_artifacts/` (source
+> PDF + extraction JSON per Docling-indexed document, created on first
+> `/index-pdf-docling` call), `logs/`, and `~/models` (local model cache).
+> To carry an existing installation to a new checkout or machine, copy
+> `.env` plus those directories — Docling artifacts are content-addressed,
+> so dropping them into `./docling_artifacts/` (or pointing
+> `PDF_DOCLING_ARTIFACT_DIR` at your existing location) is enough.
+
 > **Existing Qdrant instance:** Set `DOCKER_QDRANT_HOST` and
 > `DOCKER_QDRANT_PORT` in `.env` before setup. The hostname must be reachable
 > from the application container; for a Qdrant service running on the Docker
