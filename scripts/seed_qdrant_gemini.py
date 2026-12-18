@@ -146,7 +146,8 @@ def main() -> None:
     # Only prompt if collection exists and --force is not set
     if collection_exists and not args.force:
         print("\nWARNING: This operation will delete all data in the Gemini collection.")
-        print("If you wish to keep your current data, cancel now (Ctrl+C) and back up your Qdrant storage directory.")
+        print("To keep your existing data, answer 'n' — setup continues without reseeding.")
+        print("Back up the qdrant_storage directory first if unsure.")
         print()
         resp = input("Do you want to continue with recreating the collection and deleting existing data? (y/N): ").strip().lower()
         if resp not in ("y", "yes"):
