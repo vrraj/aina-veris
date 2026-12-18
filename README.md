@@ -544,20 +544,37 @@ dependencies. When it completes, open [http://localhost:8100](http://localhost:8
 
 > **Existing Qdrant data:** If a seed collection already exists, the seeder
 > asks before recreating it — answer `n` to keep your data; setup still
-> completes. Runtime data lives in gitignored directories the app creates
-> on demand: `qdrant_storage/` (vector store), `docling_artifacts/` (source
-> PDF + extraction JSON per Docling-indexed document, created on first
-> `/index-pdf-docling` call), `logs/`, and `~/models` (local model cache).
-> To carry an existing installation to a new checkout or machine, copy
-> `.env` plus those directories — Docling artifacts are content-addressed,
-> so dropping them into `./docling_artifacts/` (or pointing
-> `PDF_DOCLING_ARTIFACT_DIR` at your existing location) is enough.
+> completes.
 
 > **Existing Qdrant instance:** Set `DOCKER_QDRANT_HOST` and
 > `DOCKER_QDRANT_PORT` in `.env` before setup. The hostname must be reachable
 > from the application container; for a Qdrant service running on the Docker
 > host, use `host.docker.internal` on macOS or Windows. The bundled Qdrant
 > container can remain running, but Aina-Veris will use the configured instance.
+
+### Migrating an existing installation
+
+Applies to version upgrades on a fresh checkout or moving to another
+machine. Runtime data lives in gitignored directories the app creates on
+demand — copy these into the new checkout **before** running the
+installer:
+
+- `.env` — provider keys and settings
+- `qdrant_storage/` — the vector store (all indexed content)
+- `docling_artifacts/` — source PDF + extraction JSON per Docling-indexed
+  document. Artifacts are content-addressed, so copying the directory is
+  enough; alternatively set `PDF_DOCLING_ARTIFACT_DIR` to the existing
+  location. Created on first `/index-pdf-docling` call if absent.
+- `~/models/` — optional; skips re-downloading local models (see
+  [Local Model Cache](#local-model-cache-optional))
+- `logs/` — optional; operational logs only
+
+Copying `qdrant_storage/` before `docker compose up` matters: Qdrant
+loads its storage at container start. If you copy it after services are
+already running, restart Qdrant (`make qdrant-restart`) to reload the
+restored data. `docling_artifacts/` and `~/models/` are read on demand
+and can be copied any time. After setup, the seeder may prompt before
+recreating an existing collection — answer `n` to keep your data.
 
 ### Local Model Cache (Optional)
 
