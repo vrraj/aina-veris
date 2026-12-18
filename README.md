@@ -564,9 +564,16 @@ from memory after a configurable idle timeout.
 - The next request re-loads it from the on-disk cache (no re-download).
 - Set to `0` to disable eviction and keep all models resident.
 
-**On-disk cache location:** `${LOCAL_MODELS_CACHE_PATH}/fastembed_cache/`
-(defaults to `~/models/fastembed_cache/`). This is bind-mounted into the
-container at `/root/models` and persists across container rebuilds.
+**On-disk cache layout:** All local model files live under
+`LOCAL_MODELS_CACHE_PATH` (defaults to `~/models`), bind-mounted into the
+container at `/root/models` so they persist across container rebuilds.
+Each runtime gets its own subdirectory:
+
+| Cache dir | Runtime | Used for |
+|---|---|---|
+| `fastembed_cache/` | FastEmbed (ONNX) | Query and index-time embeddings |
+| `flagembed_cache/` | FlagEmbedding / PyTorch (MPS on Apple Silicon) | Query and index-time (`bge-m3` unified) |
+| `huggingface/` | `HF_HOME` — transformers / Docling | Ingestion only |
 
 **Tuning in `.env`:**
 
@@ -582,14 +589,22 @@ LOCAL_MODELS_CACHE_PATH=~/models
 on the model (see table below). With eviction enabled, only models
 actively serving requests stay resident.
 
-| Model | Disk size | Loaded by |
-|---|---|---|
-| `bge-small-en-v1.5` | 64 MB | Dense embeddings (local domains) |
-| `bge-base-en-v1.5` | 208 MB | Dense embeddings (local domains) |
-| `Splade_PP_en_v1` | 508 MB | Sparse embeddings (hybrid domains) |
-| `bge-m3` | ~2.3 GB | Unified dense + sparse (`local-bgem3` domains) |
-| `colbertv2.0` | 416 MB | Late-interaction retrieval eval |
-| `bge-reranker-base` | 1.1 GB | Cross-encoder reranking |
+| Model | Disk size | Cache dir | Loaded by |
+|---|---|---|---|
+| `bge-small-en-v1.5` | 64 MB | `fastembed_cache/` | Dense embeddings (local domains) |
+| `bge-base-en-v1.5` | 208 MB | `fastembed_cache/` | Dense embeddings (local domains) |
+| `Splade_PP_en_v1` | 508 MB | `fastembed_cache/` | Sparse embeddings (hybrid domains) |
+| `bge-m3` | 4.3 GB | `flagembed_cache/` | Unified dense + sparse (`local-bgem3` domains) |
+| `colbertv2.0` | 416 MB | `fastembed_cache/` | Late-interaction retrieval eval |
+| `bge-reranker-base` | 1.1 GB | `fastembed_cache/` | Cross-encoder reranking |
+| `docling-models` (layout + TableFormer + RapidOCR) | ~340 MB | `huggingface/` | Docling PDF conversion |
+| `docling-layout-heron` | ~165 MB | `huggingface/` | Docling layout detection |
+| `SmolVLM-256M-Instruct` | ~3.3 GB | `huggingface/` | Figure captions (`PDF_DOCLING_PICTURE_DESCRIPTION`) |
+| `granite-vision-3.3-2b` | ~4 GB | `huggingface/` | Alternate caption VLM (`PDF_DOCLING_PICTURE_DESCRIPTION_MODEL=granite`) |
+
+The first six models serve both indexing and queries; the last four are
+ingestion-only. That split is why `MODEL_CACHE_IDLE_TTL_SECONDS` and
+`INGESTION_MODEL_CACHE_IDLE_TTL_SECONDS` are separate settings.
 
 ### Connect Aina-Veris to Claude Desktop via MCP
 

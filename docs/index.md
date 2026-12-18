@@ -179,6 +179,19 @@ processing and local model stages, not a claim that all Qdrant search operations
 run on a GPU. See [Deployment Architecture](DEPLOYMENT_ARCHITECTURE.md) for
 the supported deployment paths and configuration.
 
+Local model files live under `LOCAL_MODELS_CACHE_PATH` (default `~/models`),
+bind-mounted into the application container at `/root/models`. Each runtime
+keeps its own subdirectory:
+
+| Cache dir | Runtime | Used for |
+|---|---|---|
+| `fastembed_cache/` | FastEmbed (ONNX) | Query and index-time embeddings |
+| `flagembed_cache/` | FlagEmbedding / PyTorch (MPS on Apple Silicon) | Query and index-time (`bge-m3` unified) |
+| `huggingface/` | `HF_HOME` — transformers / Docling | Ingestion only |
+
+See the [README](https://github.com/vrraj/aina-veris#local-model-cache-optional)
+for the full model list, disk sizes, and eviction tuning.
+
 ### Better coverage for multi-part questions
 
 When a question has several parts, Aina-Veris can split it into smaller
